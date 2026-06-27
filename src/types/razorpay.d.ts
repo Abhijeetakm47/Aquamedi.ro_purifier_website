@@ -1,0 +1,36 @@
+declare module 'razorpay' {
+  interface RazorpayOptions {
+    key: string;
+    amount: number;
+    currency: string;
+    name: string;
+    description?: string;
+    order_id: string;
+    prefill?: {
+      name?: string;
+      email?: string;
+      contact?: string;
+    };
+    theme?: { color?: string };
+    handler?: (response: RazorpayResponse) => void;
+    modal?: { ondismiss?: () => void };
+  }
+
+  interface RazorpayResponse {
+    razorpay_payment_id: string;
+    razorpay_order_id: string;
+    razorpay_signature: string;
+  }
+
+  class Razorpay {
+    constructor(options: RazorpayOptions);
+    open(): void;
+    on(event: string, callback: (response: unknown) => void): void;
+  }
+
+  export default Razorpay;
+}
+
+interface Window {
+  Razorpay: new (options: import('razorpay').RazorpayOptions) => import('razorpay').default;
+}

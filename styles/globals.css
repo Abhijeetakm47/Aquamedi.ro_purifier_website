@@ -1,0 +1,192 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --navy: #0A1628;
+  --cyan: #00D4FF;
+  --glass-bg: rgba(10, 22, 40, 0.7);
+  --glass-border: rgba(0, 212, 255, 0.15);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Rajdhani', sans-serif;
+  background: var(--navy);
+  color: #e2e8f0;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6, .font-orbitron {
+  font-family: 'Orbitron', sans-serif;
+}
+
+/* Glassmorphism */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+}
+
+.glass-card {
+  @apply glass transition-all duration-300;
+}
+
+.glass-card:hover {
+  border-color: rgba(0, 212, 255, 0.35);
+  box-shadow: 0 8px 32px rgba(0, 212, 255, 0.1);
+}
+
+/* Neon buttons */
+.btn-neon {
+  @apply relative font-orbitron font-semibold px-6 py-3 rounded-lg overflow-hidden transition-all duration-300;
+  background: linear-gradient(135deg, #00D4FF 0%, #0099CC 100%);
+  color: #0A1628;
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+}
+
+.btn-neon:hover {
+  box-shadow: 0 0 30px rgba(0, 212, 255, 0.7), 0 0 60px rgba(0, 212, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.btn-ghost {
+  @apply font-orbitron px-6 py-3 rounded-lg border border-cyan/30 text-cyan transition-all duration-300;
+}
+
+.btn-ghost:hover {
+  @apply bg-cyan/10 border-cyan/60;
+}
+
+/* 3D product card tilt */
+.product-card-3d {
+  transform-style: preserve-3d;
+  perspective: 1000px;
+  transition: transform 0.3s ease;
+}
+
+.product-card-3d:hover {
+  transform: rotateX(5deg) rotateY(-5deg) translateZ(10px);
+}
+
+/* 3D viewer */
+.viewer-3d {
+  transform-style: preserve-3d;
+  perspective: 800px;
+  cursor: grab;
+  user-select: none;
+}
+
+.viewer-3d:active {
+  cursor: grabbing;
+}
+
+.viewer-3d img {
+  transform-style: preserve-3d;
+  transition: transform 0.1s ease-out;
+}
+
+/* Hero 3D purifier */
+.hero-purifier {
+  animation: float 6s ease-in-out infinite;
+  filter: drop-shadow(0 0 40px rgba(0, 212, 255, 0.4));
+}
+
+.glow-ring {
+  position: absolute;
+  border: 2px solid rgba(0, 212, 255, 0.3);
+  border-radius: 50%;
+  animation: pulseRing 3s ease-out infinite;
+}
+
+/* Particle hero background */
+.particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: rgba(0, 212, 255, 0.6);
+  border-radius: 50%;
+  animation: particleFloat 8s infinite ease-in-out;
+}
+
+@keyframes particleFloat {
+  0%, 100% { transform: translateY(100vh) scale(0); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0A1628;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 212, 255, 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 212, 255, 0.5);
+}
+
+/* Input styles */
+.input-glass {
+  @apply w-full px-4 py-3 rounded-lg bg-navy/80 border border-cyan/20 text-white placeholder-gray-500 focus:outline-none focus:border-cyan/60 focus:ring-1 focus:ring-cyan/30 transition-all;
+}
+
+/* Badge */
+.badge-discount {
+  @apply absolute top-2 right-2 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded;
+}
+
+.badge-featured {
+  @apply absolute top-2 left-2 bg-yellow-500/90 text-navy text-xs font-bold px-2 py-1 rounded;
+}
+
+/* Order confirmed animation */
+.checkmark-scale {
+  animation: checkScale 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes checkScale {
+  0% { transform: scale(0); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Admin table */
+.admin-table {
+  @apply w-full text-sm;
+  min-width: 900px;
+}
+
+.admin-table th {
+  @apply text-left p-3 text-cyan/80 font-orbitron text-xs uppercase tracking-wider border-b border-cyan/10;
+}
+
+.admin-table td {
+  @apply p-3 border-b border-white/5 text-gray-300;
+}
